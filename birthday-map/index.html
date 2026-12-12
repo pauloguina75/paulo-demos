@@ -96,7 +96,7 @@ lake:'<svg viewBox="0 0 120 120"><rect x="34" y="40" width="52" height="34" fill
 sun:'<svg viewBox="0 0 120 120"><circle cx="60" cy="70" r="26" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M60 26v10M24 70h10M86 70h10M34 44l7 7M86 44l-7 7"/></g><path d="M8 96h104v18H8z" fill="#e2557d"/><path d="M8 96l20-14 16 10 18-16 20 14 14-8 16 14z" fill="#3a1f2b55"/></svg>'};
 const q=new URLSearchParams(location.search).get('for');if(q)document.getElementById('nm').textContent=q;
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([26.93,75.82],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const icon=(i,done)=>L.divIcon({className:'',html:`<div class="pin${done?' done':''}"><b>${i+1}</b></div>`,iconSize:[34,34],iconAnchor:[17,34]});
 const markers=S.map((s,i)=>L.marker(s.ll,{icon:icon(i)}).addTo(map).on('click',()=>go(i)));
 let line=L.polyline([],{color:'#e2557d',weight:5,dashArray:'2 10',lineCap:'round'}).addTo(map);
