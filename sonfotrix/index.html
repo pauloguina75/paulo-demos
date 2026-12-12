@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonfotrix Solutions · IT Staffing &amp; Microsoft 365 Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1330;--ink2:#1b2350;--paper:#f6f7fb;--line:#dfe3ef;--mut:#5b6383;--brand:#3a4bff;--brand2:#7a5cff;--saf:#ff8a1f;--ok:#12a36b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tag::before{content:"";width:18px;height:2px;background:var(--saf)}
+section{padding:92px 0}
+.sh{font-size:clamp(30px,4.4vw,46px);margin-top:12px;max-width:760px}
+.sp{color:var(--mut);max-width:640px;margin:14px 0 0;font-size:17.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px #3a4bff40}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav{position:sticky;top:0;z-index:20;background:#0d1330e8;backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:#fff}
+.logo svg{width:32px;height:32px}
+.nl{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
+.nl a{text-decoration:none;opacity:.8}.nl a:hover{opacity:1}
+nav .btn{padding:9px 16px;min-height:40px;font-size:14px}
+@media(max-width:860px){.nl{display:none}nav .btn{margin-left:auto}}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#7a5cff55,transparent 60%),radial-gradient(700px 400px at -10% 110%,#3a4bff55,transparent 60%),var(--ink);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center;position:relative;z-index:1}
+@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hero .tag{color:#aab4ff}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin:16px 0 0;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#8f9bff,#ffb067);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.l{font-size:18.5px;color:#c9cff0;max-width:560px;margin:20px 0 0}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .btn.alt{background:#ffffff14;color:#fff;border-color:#ffffff33}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.pills span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #ffffff2a;color:#d8dcf5}
+.bld{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 30px 70px #0007}
+.bld h3{font-size:19px}.bld .sub{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.bl{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.brief{margin-top:18px;background:var(--paper);border:1px dashed #b8bfd8;border-radius:14px;padding:14px 16px;font:500 13.5px/1.7 "JetBrains Mono",monospace;color:var(--ink2);white-space:pre-wrap;min-height:120px}
+.bld .btn{width:100%;justify-content:center;margin-top:14px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:900px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr)}}
+.sv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s;position:relative}
+.sv:hover{border-color:var(--brand);transform:translateY(-3px)}
+.sv .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#3a4bff1a,#7a5cff26);color:var(--brand);margin-bottom:16px}
+.sv .ic svg{width:24px;height:24px}
+.sv h3{font-size:19px}.sv p{color:var(--mut);margin:8px 0 12px}
+.sv ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.sv li{font-size:12.5px;background:var(--paper);border-radius:7px;padding:3px 9px;color:var(--ink2)}
+.models{background:#fff;border-block:1px solid var(--line)}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:900px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.mg{grid-template-columns:minmax(0,1fr)}}
+.m{border-radius:16px;padding:22px;background:var(--paper);border-top:4px solid var(--brand)}
+.m:nth-child(2){border-color:var(--brand2)}.m:nth-child(3){border-color:var(--saf)}.m:nth-child(4){border-color:var(--ok)}
+.m h3{font-size:18px}.m p{color:var(--mut);font-size:15px;margin:8px 0 0}
+.m b{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mut);margin-bottom:8px;letter-spacing:.05em}
+.hc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:40px}
+@media(max-width:900px){.hc{grid-template-columns:minmax(0,1fr)}}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;cursor:pointer}
+.q label:hover{background:var(--paper)}
+.q input{width:20px;height:20px;accent-color:var(--brand);margin-top:2px;flex:none}
+.q small{display:block;color:var(--mut);font-size:13px}
+.res{background:var(--ink);color:#fff;border-radius:18px;padding:28px;position:sticky;top:90px}
+.gauge{width:170px;height:170px;margin:0 auto;position:relative}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;font-weight:800}
+.res h3{text-align:center;margin-top:14px;font-size:21px}
+.res p{color:#c9cff0;text-align:center;font-size:15px}
+.res ul{padding-left:18px;color:#dfe3ff;font-size:14.5px;margin:12px 0 18px}
+.res .btn{width:100%;justify-content:center}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px;counter-reset:s}
+@media(max-width:960px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.pg{grid-template-columns:minmax(0,1fr)}}
+.ps{position:relative;padding:22px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.ps::before{counter-increment:s;content:"0" counter(s);font:500 13px "JetBrains Mono",monospace;color:var(--saf)}
+.ps h3{font-size:17px;margin-top:8px}.ps p{color:var(--mut);font-size:14.5px;margin:6px 0 0}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:800px){.who{grid-template-columns:minmax(0,1fr)}}
+.w{border-radius:18px;padding:26px;color:#fff;background:linear-gradient(150deg,var(--ink2),var(--ink))}
+.w:nth-child(2){background:linear-gradient(150deg,#3a4bff,#2a2fa8)}.w:nth-child(3){background:linear-gradient(150deg,#7a5cff,#4b2fb0)}
+.w h3{font-size:21px}.w p{color:#d9ddf7;margin:10px 0 0}
+.ct{background:var(--ink);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+.ct .tag{color:#aab4ff}.ct .sp{color:#c9cff0}
+.clock{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clock div{border:1px solid #ffffff22;border-radius:14px;padding:14px 16px}
+.clock small{color:#aab0d6;font-size:12.5px;display:block}
+.clock b{font:500 26px "JetBrains Mono",monospace}
+form.f{background:#fff;color:var(--ink);border-radius:20px;padding:26px}
+.tabs{display:flex;background:var(--paper);border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0d133014}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.f label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font-size:16px;background:#fff;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.f .btn{margin-top:18px;width:100%;justify-content:center}
+.done{display:none;text-align:center;padding:30px 10px}
+.done svg{width:56px;height:56px;color:var(--ok)}
+footer{background:#080c22;color:#9aa1c7;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Sonfotrix Solutions home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4bff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M21 10.5c-1.2-1.3-3-2-5-2-3 0-5 1.6-5 3.8 0 5 10 2.6 10 7.5 0 2.3-2.2 3.9-5.2 3.9-2.2 0-4.2-.8-5.5-2.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="8" r="2.4" fill="#ff8a1f"/></svg>Sonfotrix</a>
+  <div class="nl"><a href="#services">Services</a><a href="#models">Hiring models</a><a href="#check">M365 check</a><a href="#process">Process</a></div>
+  <a class="btn" href="#contact">Talk to us</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap hg">
+  <div>
+    <span class="tag">IT staffing · Microsoft 365 · Teams</span>
+    <h1>Skilled IT people and <em>reliable IT support</em> from one partner</h1>
+    <p class="l">Sonfotrix Solutions connects startups, SMEs and enterprises with qualified technology professionals, and keeps your Microsoft 365 and Teams running secure and productive.</p>
+    <div class="hb"><a class="btn" href="#build">Request talent</a><a class="btn alt" href="#check">Check your Microsoft 365</a></div>
+    <div class="pills"><span>Contract</span><span>Permanent</span><span>Contract-to-hire</span><span>Project teams</span><span>Domestic &amp; international</span></div>
+  </div>
+  <div class="bld" id="build">
+    <h3>Build your talent request</h3>
+    <div class="sub">Pick what you need. We'll draft the brief for you.</div>
+    <div class="bl">Role</div><div class="opts" data-k="role"></div>
+    <div class="bl">Engagement</div><div class="opts" data-k="eng"></div>
+    <div class="bl">Experience</div><div class="opts" data-k="exp"></div>
+    <div class="bl">Work mode</div><div class="opts" data-k="mode"></div>
+    <div class="brief" id="brief" aria-live="polite"></div>
+    <button class="btn" id="useBrief">Send this request →</button>
+  </div>
+</div></header>
+<section id="services"><div class="wrap">
+  <span class="tag">What we do</span>
+  <h2 class="sh">Six ways we support your business</h2>
+  <p class="sp">Find the right people for your projects, or let our specialists handle the technology so your team can focus on the work.</p>
+  <div class="sg" id="sg"></div>
+</div></section>
+<section class="models" id="models"><div class="wrap">
+  <span class="tag">Hiring models</span>
+  <h2 class="sh">Hire the way that fits your project</h2>
+  <div class="mg">
+    <div class="m"><b>FLEXIBLE</b><h3>Contract</h3><p>Skilled professionals for a fixed term, ready to cover a peak, a migration or a leave gap.</p></div>
+    <div class="m"><b>LONG TERM</b><h3>Permanent</h3><p>Screened candidates who fit your stack and your culture, ready to join your team for the long run.</p></div>
+    <div class="m"><b>LOW RISK</b><h3>Contract-to-hire</h3><p>Start on contract and convert to permanent once you are sure about the fit.</p></div>
+    <div class="m"><b>OUTCOME BASED</b><h3>Project-based</h3><p>A team assembled around a defined scope, timeline and deliverable.</p></div>
+  </div>
+</div></section>
+<section id="check"><div class="wrap">
+  <span class="tag">Free self-check</span>
+  <h2 class="sh">How healthy is your Microsoft 365 &amp; Teams setup?</h2>
+  <p class="sp">Tick what's already in place. Your score shows where an admin review would help most.</p>
+  <div class="hc">
+    <div class="q" id="q"></div>
+    <div class="res">
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff1f" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#ga)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/><defs><linearGradient id="ga"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#8f9bff"/></linearGradient></defs></svg><b id="score">0%</b></div>
+      <h3 id="rh">Let's take a look</h3>
+      <p id="rp">Start ticking the items on the left.</p>
+      <ul id="gaps"></ul>
+      <a class="btn" href="#contact" id="bookReview">Book a Microsoft 365 review</a>
+    </div>
+  </div>
+</div></section>
+<section id="process" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+  <span class="tag">How we work</span>
+  <h2 class="sh">From requirement to results</h2>
+  <div class="pg">
+    <div class="ps"><h3>Understand</h3><p>We learn your goals, stack, timeline and budget.</p></div>
+    <div class="ps"><h3>Source</h3><p>We search for and screen professionals or plan the right solution.</p></div>
+    <div class="ps"><h3>Shortlist</h3><p>You meet only candidates who match the brief.</p></div>
+    <div class="ps"><h3>Onboard</h3><p>We handle the paperwork and smooth the first weeks.</p></div>
+    <div class="ps"><h3>Support</h3><p>We stay in touch for training, support and future needs.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <span class="tag">Who we help</span>
+  <h2 class="sh">Built for every stage of growth</h2>
+  <div class="who">
+    <div class="w"><h3>Startups</h3><p>Your first developers and a secure Microsoft 365 setup from day one, without a full IT department.</p></div>
+    <div class="w"><h3>SMEs</h3><p>Flexible talent and dependable support as your team and your tools grow.</p></div>
+    <div class="w"><h3>Enterprises</h3><p>Specialist contractors, Teams governance and training programmes delivered at scale.</p></div>
+  </div>
+</div></section>
+<section class="ct" id="contact"><div class="wrap cg">
+  <div>
+    <span class="tag">Let's connect</span>
+    <h2 class="sh">Tell us about your requirement</h2>
+    <p class="sp">Share a few details and our team will get back to you to discuss the next steps.</p>
+    <div class="clock"><div><small>Our time · Gurugram (IST)</small><b id="ist">--:--</b></div><div><small>Your local time</small><b id="loc">--:--</b></div></div>
+  </div>
+  <form class="f" id="f" novalidate>
+    <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="talent">I need talent</button><button type="button" role="tab" aria-selected="false" data-t="support">I need IT support</button></div>
+    <div id="fields">
+      <div class="row"><div><label for="n">Full name</label><input id="n" required autocomplete="name"></div><div><label for="c">Company</label><input id="c" autocomplete="organization"></div></div>
+      <div class="row"><div><label for="e">Work email</label><input id="e" type="email" required autocomplete="email"></div><div><label for="p">Phone / WhatsApp</label><input id="p" type="tel" autocomplete="tel" placeholder="+91"></div></div>
+      <label for="s" id="sl">What do you need?</label>
+      <select id="s"></select>
+      <label for="m">Details</label><textarea id="m" placeholder="Role, number of people, timeline, location..."></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="note" style="margin:10px 0 0">Preview only: this form doesn't send yet. In the live site it will email you each enquiry.</p>
+    </div>
+    <div class="done" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3L17 9"/></svg><h3 style="margin-top:12px">Thank you!</h3><p style="color:var(--mut)">Your enquiry is ready. In the live site it will reach the Sonfotrix team.</p></div>
+  </form>
+</div></section>
+<footer><div class="wrap"><span>© 2027 Sonfotrix Solutions · Gurugram, India</span><span>IT Staffing · Microsoft 365 · Teams · Consulting · Support · Training</span></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const I={staff:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/>',m365:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',teams:'<path d="M4 7h10v10H4zM9 10v5M7 10h4M17 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM16 12h5v4a3 3 0 0 1-5 2"/>',cons:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',sup:'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2ZM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM17 16v1a3 3 0 0 1-3 3h-2"/>',train:'<path d="M2 8l10-5 10 5-10 5L2 8ZM6 10v5c3 2.5 9 2.5 12 0v-5"/>'};
+const S=[['staff','IT Staffing & Recruitment','Qualified IT professionals for contract, permanent and project-based requirements.',['Developers','Cloud & DevOps','Support engineers','Contract-to-hire']],
+['m365','Microsoft 365','Administration, productivity, security and collaboration support for your whole organisation.',['Exchange Online','SharePoint & OneDrive','Intune','Licensing']],
+['teams','Microsoft Teams','Teams administration, governance, meetings and troubleshooting.',['Governance policies','Meeting rooms','Teams Phone','Guest access']],
+['cons','IT Consulting','Technology guidance aligned with your business requirements and budget.',['Roadmaps','Cloud adoption','Vendor selection']],
+['sup','Technical Support','IT assistance, troubleshooting and hands-on project support when you need it.',['Helpdesk','Remote support','Project support']],
+['train','Training & Enablement','Practical technology training for IT professionals and end users.',['M365 for users','Admin training','Teams adoption']]];
+$('#sg').innerHTML=S.map(s=>`<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+const O={role:['M365 Administrator','Teams Engineer','Full-stack Developer','Cloud / Azure Engineer','IT Support Engineer','Other'],eng:['Contract','Permanent','Contract-to-hire','Project team'],exp:['1–3 yrs','3–6 yrs','6–10 yrs','10+ yrs'],mode:['Onsite','Hybrid','Remote']};
+const sel={role:O.role[0],eng:O.eng[0],exp:O.exp[1],mode:O.mode[1]};
+document.querySelectorAll('.opts').forEach(box=>{const k=box.dataset.k;box.innerHTML=O[k].map(v=>`<button type="button" aria-pressed="${v===sel[k]}">${v}</button>`).join('');box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel[k]=b.textContent;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));brief()})});
+const brief=()=>{$('#brief').textContent=`ROLE        ${sel.role}\nENGAGEMENT  ${sel.eng}\nEXPERIENCE  ${sel.exp}\nWORK MODE   ${sel.mode}\n\nNext: we confirm skills and budget, then share a screened shortlist.`};brief();
+$('#useBrief').addEventListener('click',()=>{setTab('talent');$('#s').value='IT Staffing & Recruitment';$('#m').value=`Looking for: ${sel.role}\nEngagement: ${sel.eng}\nExperience: ${sel.exp}\nWork mode: ${sel.mode}\nHeadcount: 1\nStart date: `;$('#contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#n').focus({preventScroll:true}),600)});
+const Q=[['MFA is enforced for every user','Blocks most account takeover attempts'],['Licences are reviewed regularly','No paying for unused seats'],['Leavers are offboarded the same day','Accounts and data access are removed'],['Teams has naming & creation rules','No sprawl of duplicate teams'],['Guest / external access is controlled','You know who outside can see your files'],['Mail, files and chats are backed up','Recover from deletion or ransomware'],['Company devices are managed (Intune)','Lost laptops can be locked or wiped'],['Staff have had M365 / Teams training','People actually use the tools you pay for']];
+$('#q').innerHTML=Q.map((x,i)=>`<label><input type="checkbox" data-i="${i}"><span>${x[0]}<small>${x[1]}</small></span></label>`).join('');
+const upd=()=>{const c=[...document.querySelectorAll('#q input')];const on=c.filter(x=>x.checked).length,p=Math.round(on/Q.length*100);$('#score').textContent=p+'%';$('#arc').style.strokeDashoffset=326.7*(1-p/100);
+const touched=c.some(x=>x.checked);$('#rh').textContent=!touched?"Let's take a look":p>=88?'Excellent shape':p>=60?'Good, with a few gaps':'Worth a review';$('#rp').textContent=!touched?'Start ticking the items on the left.':p>=88?'Keep it that way with periodic admin health checks.':'These gaps are the quickest wins:';
+$('#gaps').innerHTML=touched&&p<100?c.filter(x=>!x.checked).slice(0,3).map(x=>`<li>${Q[x.dataset.i][0]}</li>`).join(''):''};
+$('#q').addEventListener('change',upd);
+$('#bookReview').addEventListener('click',()=>{setTab('support');$('#s').value='Microsoft 365';const miss=[...document.querySelectorAll('#q input')].filter(x=>!x.checked).map(x=>'- '+Q[x.dataset.i][0]);$('#m').value=`Health check score: ${$('#score').textContent}\nItems to review:\n${miss.join('\n')}`});
+const opt={talent:['IT Staffing & Recruitment','Contract staff','Permanent hire','Project team'],support:['Microsoft 365','Microsoft Teams','IT Consulting','Technical Support','Training & Enablement']};
+const setTab=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$('#s').innerHTML=opt[t].map(o=>`<option>${o}</option>`).join('');$('#sl').textContent=t==='talent'?'Type of hiring':'Service needed';$('#m').placeholder=t==='talent'?'Role, number of people, timeline, location...':'Users, current setup, what is going wrong...'};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});setTab('talent');
+$('#f').addEventListener('submit',e=>{e.preventDefault();if(!$('#n').value.trim()||!$('#e').checkValidity()||!$('#e').value){($('#n').value.trim()?$('#e'):$('#n')).focus();return}$('#fields').style.display='none';$('#done').style.display='block'});
+const fmt=(tz)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date());
+const tick=()=>{$('#ist').textContent=fmt('Asia/Kolkata');$('#loc').textContent=fmt(undefined)};tick();setInterval(tick,15000);
+}
+</script>
+</body>
+</html>
