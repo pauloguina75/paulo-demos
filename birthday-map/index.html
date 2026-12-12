@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday · Our Memory Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e2557d;--pink2:#f7a8bd;--rose:#fde7ee;--gold:#f2b84b;--ink:#3a1f2b;--mut:#7a5a66}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--rose);overflow:hidden}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1}
+#map{position:fixed;inset:0;background:#f6dfe6}
+.btn{border:0;border-radius:999px;padding:13px 26px;font:800 16px Nunito,sans-serif;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 8px 22px #e2557d55;min-height:48px}
+.btn.ghost{background:#fff;color:var(--pink);box-shadow:none;border:2px solid var(--pink2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff5f8,#f7c6d4 70%,#e88aa6);padding:20px;text-align:center}
+#intro .card{max-width:440px}
+#intro small{letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:800;font-size:13px}
+#intro h1{font-size:clamp(40px,10vw,60px);margin:10px 0 6px;color:var(--ink)}
+#intro h1 em{color:var(--pink)}
+#intro p{color:var(--mut);font-size:18px;margin:0 0 26px}
+.cake{width:150px;height:auto;margin:0 auto 14px;display:block}
+.flame{animation:fl 1.2s ease-in-out infinite;transform-origin:center bottom}
+@keyframes fl{50%{transform:scaleY(1.15) rotate(3deg)}}
+#panel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;width:min(460px,calc(100% - 24px));background:#fff;border-radius:22px;box-shadow:0 18px 50px #3a1f2b40;overflow:hidden}
+.art{height:150px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,var(--pink2),var(--gold))}
+.art svg{height:120px;width:auto}
+.art .vid{position:absolute;inset:12px;border:2px dashed #ffffffaa;border-radius:14px;display:none;place-items:center;color:#fff;font-weight:800;background:#3a1f2b55}
+.art.showvid .vid{display:grid}
+.pad{padding:16px 18px 18px}
+.step{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:.08em;text-transform:uppercase}
+#panel h2{font-size:24px;margin:4px 0 2px}
+.when{color:var(--mut);font-size:14px}
+.note{margin:10px 0 14px;font-size:16.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;padding:11px 14px;font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#f3c9d5}.dots i.on{background:var(--pink);width:22px;border-radius:8px}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pink);border:3px solid #fff;box-shadow:0 4px 10px #0004;display:grid;place-items:center}
+.pin b{transform:rotate(45deg);color:#fff;font:800 14px Nunito}
+.pin.done{background:#c98aa0}
+#final{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;background:#3a1f2bcc;padding:20px;text-align:center;color:#fff}
+#final h1{font-size:clamp(38px,9vw,56px)}#final p{font-size:18px;max-width:420px;margin:12px auto 22px;color:#ffe4ec}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:1200}
+.sample{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:800;background:#ffffffe6;border-radius:999px;padding:5px 14px;font-size:12.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Memory map"></div>
+<div class="sample">Preview with sample memories in Jaipur</div>
+
+<div id="intro"><div class="card">
+  <svg class="cake" viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="62" width="80" height="40" rx="8" fill="#e2557d"/><rect x="28" y="42" width="64" height="24" rx="8" fill="#f7a8bd"/><path d="M20 76c8 6 12 6 20 0s12-6 20 0 12 6 20 0 12-6 20 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="57" y="24" width="6" height="18" rx="2" fill="#f2b84b"/><path class="flame" d="M60 8c5 6 5 11 0 14-5-3-5-8 0-14z" fill="#ff8a3d"/><rect x="10" y="100" width="100" height="6" rx="3" fill="#3a1f2b22"/></svg>
+  <small>A little journey, just for you</small>
+  <h1>Happy Birthday, <em id="nm">Ananya</em>!</h1>
+  <p>Let's walk back through the places where our best memories happened. Tap start, and turn the sound on.</p>
+  <button class="btn" id="start">Start our journey</button>
+</div></div>
+
+<div id="panel" hidden>
+  <div class="art" id="art"><span id="ic"></span><div class="vid">Your video plays here</div></div>
+  <div class="pad">
+    <div class="step" id="step"></div>
+    <h2 id="tt"></h2>
+    <div class="when" id="wh"></div>
+    <p class="note" id="nt"></p>
+    <div class="row"><button class="btn ghost" id="play">Play our song</button><button class="btn" id="next">Next memory</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<div id="final" hidden><div>
+  <h1>Happy Birthday!</h1>
+  <p id="fmsg">Every place on this map is better because you were there. Here's to many more memories together.</p>
+  <div class="row" style="justify-content:center"><button class="btn" id="again">Watch again</button></div>
+</div></div>
+<canvas id="cf"></canvas>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const S=[
+{t:'Hawa Mahal',ll:[26.9239,75.8267],w:'Where it all started · 2019',n:'The first time we got lost in the Pink City and ended up laughing under the Palace of Winds.',c:'#f7a8bd',k:'hawa'},
+{t:'Bapu Bazaar',ll:[26.9172,75.8183],w:'Shopping chaos · 2020',n:'Three hours, one pair of mojaris, and the best kulfi of our lives.',c:'#f2b84b',k:'bag'},
+{t:'Albert Hall',ll:[26.9116,75.8195],w:'Evening lights · 2021',n:'Sitting on the steps, watching the lights come on, talking about everything.',c:'#b9a7ff',k:'hall'},
+{t:'Jal Mahal',ll:[26.9534,75.8462],w:'Chai by the lake · 2022',n:'The floating palace, cutting chai, and your terrible jokes. I miss that evening.',c:'#8fd3e8',k:'lake'},
+{t:'Nahargarh Fort',ll:[26.9373,75.8155],w:'Sunset promise · 2023',n:'Watching the whole city glow at sunset. We promised to come back every year.',c:'#ff9e7a',k:'sun'}];
+const IC={hawa:'<svg viewBox="0 0 120 120"><rect x="20" y="40" width="80" height="70" fill="#fff"/><path d="M20 40l40-28 40 28z" fill="#fff"/><g fill="#e2557d">'+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${26+c*15}" y="${48+r*15}" width="9" height="10" rx="4"/>`).join('')).join('')+'</g></svg>',
+bag:'<svg viewBox="0 0 120 120"><path d="M30 44h60l-6 60H36z" fill="#fff"/><path d="M46 44v-8a14 14 0 0 1 28 0v8" stroke="#fff" stroke-width="6" fill="none"/><circle cx="60" cy="74" r="10" fill="#e2557d"/></svg>',
+hall:'<svg viewBox="0 0 120 120"><rect x="16" y="60" width="88" height="44" fill="#fff"/><path d="M40 60a20 20 0 0 1 40 0z" fill="#fff"/><g fill="#e2557d"><rect x="26" y="72" width="10" height="32" rx="5"/><rect x="55" y="72" width="10" height="32" rx="5"/><rect x="84" y="72" width="10" height="32" rx="5"/></g><g fill="#f2b84b"><circle cx="20" cy="50" r="3"/><circle cx="100" cy="50" r="3"/><circle cx="60" cy="32" r="3"/></g></svg>',
+lake:'<svg viewBox="0 0 120 120"><rect x="34" y="40" width="52" height="34" fill="#fff"/><path d="M30 40h60l-6-10H36z" fill="#fff"/><g fill="#e2557d"><circle cx="46" cy="30" r="5"/><circle cx="74" cy="30" r="5"/></g><path d="M10 84c10-6 20 6 30 0s20 6 30 0 20 6 30 0 10 0 10 0M10 98c10-6 20 6 30 0s20 6 30 0 20 6 30 0" stroke="#fff" stroke-width="4" fill="none"/></svg>',
+sun:'<svg viewBox="0 0 120 120"><circle cx="60" cy="70" r="26" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M60 26v10M24 70h10M86 70h10M34 44l7 7M86 44l-7 7"/></g><path d="M8 96h104v18H8z" fill="#e2557d"/><path d="M8 96l20-14 16 10 18-16 20 14 14-8 16 14z" fill="#3a1f2b55"/></svg>'};
+const q=new URLSearchParams(location.search).get('for');if(q)document.getElementById('nm').textContent=q;
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([26.93,75.82],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+const icon=(i,done)=>L.divIcon({className:'',html:`<div class="pin${done?' done':''}"><b>${i+1}</b></div>`,iconSize:[34,34],iconAnchor:[17,34]});
+const markers=S.map((s,i)=>L.marker(s.ll,{icon:icon(i)}).addTo(map).on('click',()=>go(i)));
+let line=L.polyline([],{color:'#e2557d',weight:5,dashArray:'2 10',lineCap:'round'}).addTo(map);
+let cur=-1;
+const $=id=>document.getElementById(id);
+$('dots').innerHTML=S.map(()=>'<i></i>').join('');
+const go=i=>{cur=i;const s=S[i];map.flyTo(s.ll,16,{duration:1.8});line.setLatLngs(S.slice(0,i+1).map(x=>x.ll));markers.forEach((m,j)=>m.setIcon(icon(j,j<i)));
+$('art').style.background=`linear-gradient(135deg,${s.c},#e2557d)`;$('art').classList.remove('showvid');$('ic').innerHTML=IC[s.k];
+$('step').textContent=`Memory ${i+1} of ${S.length}`;$('tt').textContent=s.t;$('wh').textContent=s.w;$('nt').textContent=s.n;
+$('next').textContent=i===S.length-1?'Open my surprise':'Next memory';[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===i));chime(i)};
+let ac;const tone=(f,t,d=.35,v=.16)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)};
+const chime=i=>{try{ac=ac||new AudioContext();const t=ac.currentTime+.1;[523,659,784,1047].forEach((f,k)=>tone(f*(1+i*.06),t+k*.12,.6,.08))}catch(e){}};
+const HB=[[392,.3],[392,.15],[440,.45],[392,.45],[523,.45],[494,.9],[392,.3],[392,.15],[440,.45],[392,.45],[587,.45],[523,.9],[392,.3],[392,.15],[784,.45],[659,.45],[523,.45],[494,.45],[440,.9],[698,.3],[698,.15],[659,.45],[523,.45],[587,.45],[523,1.1]];
+const song=()=>{try{ac=ac||new AudioContext();let t=ac.currentTime+.1;HB.forEach(([f,d])=>{tone(f,t,d+.25,.18);t+=d})}catch(e){}};
+$('play').addEventListener('click',()=>{song();$('art').classList.add('showvid')});
+$('start').addEventListener('click',()=>{$('intro').hidden=true;$('panel').hidden=false;go(0)});
+$('next').addEventListener('click',()=>{if(cur<S.length-1)go(cur+1);else{map.flyToBounds(L.latLngBounds(S.map(s=>s.ll)),{padding:[60,60],duration:1.6});markers.forEach((m,j)=>m.setIcon(icon(j,true)));$('panel').hidden=true;$('final').hidden=false;song();confetti()}});
+$('again').addEventListener('click',()=>{$('final').hidden=true;$('panel').hidden=false;go(0)});
+const cv=$('cf'),cx=cv.getContext('2d');let parts=[];
+const confetti=()=>{cv.width=innerWidth;cv.height=innerHeight;parts=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,r:4+Math.random()*5,c:['#e2557d','#f2b84b','#f7a8bd','#fff','#8fd3e8'][Math.floor(Math.random()*5)],vy:2+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6}));let n=0;const step=()=>{cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});if(++n<260)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};step()};
+}
+</script>
+</body>
+</html>
