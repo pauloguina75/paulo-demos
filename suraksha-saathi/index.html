@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suraksha Saathi · STI prevention for every community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1f2a5c;--indigo2:#2d3b7a;--madder:#a8322d;--saffron:#e8962e;--wool:#f7efe2;--wool2:#efe2cc;--ink:#1d1a17;--mut:#62584c;--teal:#1f7a6d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--wool);overflow-x:clip}
+:lang(hi) body,html[lang=hi] body{font-size:18px}
+h1,h2,h3{font-family:Fraunces,"Tiro Devanagari Hindi",serif;line-height:1.15;margin:0;color:var(--indigo)}
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{font-family:"Tiro Devanagari Hindi",serif;line-height:1.3}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+section{padding:84px 0}
+.kick{font-weight:700;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--madder)}
+html[lang=hi] .kick{letter-spacing:.02em;font-size:15px}
+.sh{font-size:clamp(28px,4.2vw,42px);margin-top:10px;max-width:760px}
+.sp{color:var(--mut);max-width:660px;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--madder);color:#fff}
+.btn.alt{background:#fff;color:var(--indigo);border:2px solid var(--indigo)}
+.note{font-size:13.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.border{height:34px;background:var(--madder) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34' viewBox='0 0 68 34'%3E%3Crect width='68' height='34' fill='%23a8322d'/%3E%3Crect y='0' width='68' height='4' fill='%231f2a5c'/%3E%3Crect y='30' width='68' height='4' fill='%231f2a5c'/%3E%3Cpath d='M34 7l10 10-10 10-10-10z' fill='%23e8962e'/%3E%3Cpath d='M34 12l5 5-5 5-5-5z' fill='%231f2a5c'/%3E%3Cpath d='M0 7l10 10L0 27M68 7L58 17l10 10' fill='%23f7efe2'/%3E%3Ccircle cx='17' cy='17' r='2.4' fill='%23f7efe2'/%3E%3Ccircle cx='51' cy='17' r='2.4' fill='%23f7efe2'/%3E%3C/svg%3E") repeat-x;background-size:68px 34px}
+.knots{background-color:var(--wool2);background-image:radial-gradient(#1f2a5c14 1.2px,transparent 1.4px);background-size:12px 12px}
+.top{background:var(--indigo);color:#fff;font-size:14.5px}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:46px;flex-wrap:wrap;padding-block:6px}
+.top a{text-decoration:none}
+.top .hl b{color:var(--saffron)}
+.lang{margin-left:auto;display:flex;background:#ffffff1f;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.lang button[aria-pressed=true]{background:#fff;color:var(--indigo)}
+#exit{position:fixed;right:14px;bottom:14px;z-index:60;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px #0005}
+nav{background:var(--wool);border-bottom:1px solid #e3d6bf;position:sticky;top:0;z-index:30}
+nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--indigo)}
+.logo svg{width:38px;height:38px}
+.nl{display:flex;gap:22px;margin-left:auto;font-weight:500}.nl a{text-decoration:none}.nl a:hover{color:var(--madder)}
+@media(max-width:880px){.nl{display:none}}
+.hero{padding:64px 0 76px;position:relative;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:46px;align-items:center}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero h1 span{color:var(--madder)}
+.hero .l{font-size:19px;color:var(--mut);margin:18px 0 0;max-width:560px}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-weight:600;color:var(--indigo)}
+.trust span{display:flex;align-items:center;gap:6px}.trust svg{width:20px;height:20px;color:var(--teal)}
+.rug{width:100%;max-width:440px;margin:0 auto;display:block;filter:drop-shadow(0 22px 40px #1f2a5c40)}
+.rugcap{text-align:center;font-style:italic;color:var(--mut);margin-top:12px;font-size:15.5px}
+.help{background:var(--indigo);color:#fff;padding:30px 0}
+.help .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.help .wrap{grid-template-columns:minmax(0,1fr)}}
+.hc{display:flex;gap:14px;align-items:flex-start}
+.hc i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--saffron);display:grid;place-items:center;color:var(--indigo);font-style:normal;font-weight:800}
+.hc b{display:block;font-size:18px}.hc span{color:#cfd5f2;font-size:15px}
+.hc a{color:var(--saffron);font-weight:700}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pc{background:#fff;border-radius:16px;padding:24px;border:1px solid #e6dac4;position:relative;overflow:hidden}
+.pc::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--madder) 0 33%,var(--saffron) 33% 66%,var(--indigo) 66%)}
+.pc .n{font-family:Fraunces,serif;font-weight:700;color:var(--saffron);font-size:30px;line-height:1}
+.pc h3{font-size:20px;margin-top:8px}.pc p{color:var(--mut);margin:8px 0 0;font-size:16px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+.flip{perspective:1000px;min-height:220px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.fi{position:relative;width:100%;height:100%;min-height:220px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.fa{background:var(--madder);color:#fff}.fb{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+.fa small,.fb small{font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-size:13px}
+.fa p,.fb p{font-size:19px;margin:10px 0 0;font-weight:600;line-height:1.45}
+.fb p{font-size:16.5px;font-weight:500}
+.fa em{margin-top:auto;font-style:normal;font-size:14px;opacity:.85}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:40px}
+@media(max-width:800px){.sv{grid-template-columns:minmax(0,1fr)}}
+.s{background:#fff;border-radius:16px;padding:24px;display:flex;gap:16px;border:1px solid #e6dac4}
+.s .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--wool2);display:grid;place-items:center;color:var(--madder)}
+.s .ic svg{width:28px;height:28px}
+.s h3{font-size:20px}.s p{color:var(--mut);margin:6px 0 0;font-size:16px}
+.s .free{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--teal);background:#1f7a6d14;border-radius:999px;padding:3px 10px}
+.cg{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cg span{background:#fff;border:2px solid var(--indigo);color:var(--indigo);border-radius:999px;padding:9px 18px;font-weight:600}
+.cg span:nth-child(3n+2){border-color:var(--madder);color:var(--madder)}.cg span:nth-child(3n){border-color:var(--teal);color:var(--teal)}
+.pledge{margin-top:34px;background:var(--indigo);color:#fff;border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.pledge svg{width:54px;height:54px;color:var(--saffron)}
+.pledge p{margin:0;font-size:18px}
+.camps{display:grid;gap:12px;margin-top:36px}
+.camp{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px;border:1px solid #e6dac4}
+@media(max-width:620px){.camp{grid-template-columns:72px minmax(0,1fr)}.camp .btn{grid-column:1/-1}}
+.dt{text-align:center;background:var(--madder);color:#fff;border-radius:12px;padding:8px 0;line-height:1.1}
+.dt b{display:block;font-size:28px;font-family:Fraunces,serif}.dt small{font-size:13px;font-weight:600;text-transform:uppercase}
+.camp h3{font-size:18px}.camp p{margin:2px 0 0;color:var(--mut);font-size:15.5px}
+.camp .btn{padding:8px 16px;min-height:40px;font-size:15px;background:var(--indigo)}
+.ask{background:var(--indigo);color:#fff}
+.ask h2{color:#fff}.ask .kick{color:var(--saffron)}.ask .sp{color:#cfd5f2}
+.ag{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+@media(max-width:880px){.ag{grid-template-columns:minmax(0,1fr)}}
+.ag ul{padding-left:20px;color:#dfe3f7;margin:22px 0 0}
+.ag li{margin-bottom:8px}
+form.f{background:var(--wool);color:var(--ink);border-radius:20px;padding:26px}
+.f label{display:block;font-weight:600;margin:12px 0 6px;font-size:15.5px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1px solid #d8c9ad;border-radius:12px;background:#fff;font-size:16px;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--madder);margin-top:3px}
+.f .btn{width:100%;justify-content:center;margin-top:16px}
+.ok{display:none;text-align:center;padding:24px 6px}
+footer{background:#141b3d;color:#b9bfdc;padding:30px 0 80px;font-size:14.5px}
+footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<button id="exit" data-en="✕ Quick exit" data-hi="✕ तुरंत बाहर निकलें" title="Leaves this site immediately">✕ Quick exit</button>
+<div class="top"><div class="wrap">
+  <span class="hl" data-en="Free &amp; confidential helpline: &lt;b&gt;1097&lt;/b&gt; (NACO)" data-hi="नि:शुल्क और गोपनीय हेल्पलाइन: &lt;b&gt;1097&lt;/b&gt; (NACO)"></span>
+  <div class="lang" role="group" aria-label="Language"><button data-l="hi" aria-pressed="false">हिंदी</button><button data-l="en" aria-pressed="true">English</button></div>
+</div></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#a8322d"/><rect x="6" y="6" width="28" height="28" rx="5" fill="none" stroke="#e8962e" stroke-width="2"/><path d="M20 10l10 10-10 10-10-10z" fill="#f7efe2"/><path d="M20 15l5 5-5 5-5-5z" fill="#1f2a5c"/></svg><span data-en="Suraksha Saathi" data-hi="सुरक्षा साथी">Suraksha Saathi</span></a>
+  <div class="nl"><a href="#prevent" data-en="Prevention" data-hi="बचाव"></a><a href="#myths" data-en="Myths &amp; facts" data-hi="भ्रम और सच"></a><a href="#services" data-en="Free services" data-hi="नि:शुल्क सेवाएं"></a><a href="#camps" data-en="Camps" data-hi="शिविर"></a><a href="#ask" data-en="Ask us" data-hi="हमसे पूछें"></a></div>
+</div></nav>
+<header class="hero knots" id="top"><div class="wrap hg">
+  <div>
+    <div class="kick" data-en="Bhadohi · Sexual health for everyone" data-hi="भदोही · सबके लिए यौन स्वास्थ्य"></div>
+    <h1 data-en="Every thread matters. &lt;span&gt;So does every life.&lt;/span&gt;" data-hi="हर धागा ज़रूरी है, &lt;span&gt;हर ज़िंदगी भी।&lt;/span&gt;"></h1>
+    <p class="l" data-en="Honest information, free testing and treatment, and support without judgement, for every community in our district." data-hi="सच्ची जानकारी, मुफ़्त जांच और इलाज, और बिना किसी भेदभाव के मदद, हमारे ज़िले के हर समुदाय के लिए।"></p>
+    <div class="hb"><a class="btn" href="#services" data-en="Find free testing" data-hi="मुफ़्त जांच कहां कराएं"></a><a class="btn alt" href="#ask" data-en="Ask a question privately" data-hi="गोपनीय सवाल पूछें"></a></div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b data-en="Confidential" data-hi="गोपनीय"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.5L16 9.5"/></svg><b data-en="Free" data-hi="मुफ़्त"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg><b data-en="No judgement" data-hi="कोई भेदभाव नहीं"></b></span>
+    </div>
+  </div>
+  <div>
+    <svg class="rug" viewBox="0 0 400 480" role="img" aria-label="Hand-knotted carpet design"><rect width="400" height="480" rx="6" fill="#a8322d"/><rect x="14" y="14" width="372" height="452" fill="#1f2a5c"/><rect x="26" y="26" width="348" height="428" fill="#a8322d"/><g id="bd" fill="#e8962e"></g><rect x="56" y="56" width="288" height="368" fill="#f7efe2"/><rect x="66" y="66" width="268" height="348" fill="#1f2a5c"/><g transform="translate(200 240)"><path d="M0-130L90 0 0 130-90 0z" fill="#a8322d"/><path d="M0-104L70 0 0 104-70 0z" fill="#e8962e"/><path d="M0-80L52 0 0 80-52 0z" fill="#f7efe2"/><path d="M0-56L36 0 0 56-36 0z" fill="#1f7a6d"/><g fill="#a8322d"><circle r="14"/><circle cx="0" cy="-30" r="5"/><circle cx="0" cy="30" r="5"/><circle cx="-20" cy="0" r="5"/><circle cx="20" cy="0" r="5"/></g><circle r="6" fill="#f7efe2"/></g><g fill="#e8962e"><path d="M66 66h48L66 114z"/><path d="M334 66h-48l48 48z"/><path d="M66 414h48l-48-48z"/><path d="M334 414h-48l48-48z"/></g><g stroke="#f7efe2" stroke-width="3"><path d="M30 0v14M60 0v14M90 0v14M120 0v14M150 0v14M180 0v14M210 0v14M240 0v14M270 0v14M300 0v14M330 0v14M360 0v14"/><path d="M30 466v14M60 466v14M90 466v14M120 466v14M150 466v14M180 466v14M210 466v14M240 466v14M270 466v14M300 466v14M330 466v14M360 466v14"/></g></svg>
+    <div class="rugcap" data-en="Inspired by the hand-knotted carpets of Bhadohi: many threads, one strong fabric." data-hi="भदोही के हाथ से बुने कालीनों से प्रेरित: अनेक धागे, एक मज़बूत बुनाई।"></div>
+  </div>
+</div></header>
+<div class="border"></div>
+<div class="help"><div class="wrap">
+  <div class="hc"><i>1097</i><div><b data-en="Call the NACO helpline" data-hi="NACO हेल्पलाइन पर कॉल करें"></b><span data-en="Free, confidential advice on HIV and STIs. Dial &lt;a href='tel:1097'&gt;1097&lt;/a&gt;." data-hi="HIV और यौन संक्रमण पर मुफ़्त, गोपनीय सलाह। &lt;a href='tel:1097'&gt;1097&lt;/a&gt; डायल करें।"></span></div></div>
+  <div class="hc"><i>✚</i><div><b data-en="Suraksha Clinic" data-hi="सुरक्षा क्लिनिक"></b><span data-en="Government STI/RTI clinics in district hospitals: check-up and treatment are free." data-hi="ज़िला अस्पतालों में सरकारी यौन संक्रमण क्लिनिक: जांच और इलाज मुफ़्त।"></span></div></div>
+  <div class="hc"><i>✓</i><div><b data-en="ICTC testing centre" data-hi="ICTC जांच केंद्र"></b><span data-en="Free HIV counselling and testing. Your result stays private." data-hi="मुफ़्त HIV परामर्श और जांच। आपका नतीजा गोपनीय रहता है।"></span></div></div>
+</div></div>
+<section id="prevent"><div class="wrap">
+  <div class="kick" data-en="Prevention" data-hi="बचाव"></div>
+  <h2 class="sh" data-en="Six simple ways to stay protected" data-hi="सुरक्षित रहने के छह आसान तरीके"></h2>
+  <div class="pg" id="pg"></div>
+</div></section>
+<section id="myths" class="knots"><div class="wrap">
+  <div class="kick" data-en="Myths &amp; facts" data-hi="भ्रम और सच"></div>
+  <h2 class="sh" data-en="Heard something? Tap the card to see the truth." data-hi="कुछ सुना है? सच जानने के लिए कार्ड दबाएं।"></h2>
+  <div class="mg" id="mg"></div>
+</div></section>
+<section id="services"><div class="wrap">
+  <div class="kick" data-en="Our services" data-hi="हमारी सेवाएं"></div>
+  <h2 class="sh" data-en="What we offer, at no cost to you" data-hi="हमारी सेवाएं, बिना किसी शुल्क के"></h2>
+  <div class="sv" id="sv"></div>
+</div></section>
+<div class="border"></div>
+<section class="knots"><div class="wrap">
+  <div class="kick" data-en="Who we serve" data-hi="हम किसके साथ हैं"></div>
+  <h2 class="sh" data-en="Everyone is welcome here" data-hi="यहां सबका स्वागत है"></h2>
+  <p class="sp" data-en="We work alongside the people most often left out of health services, in the language they speak and at times that suit their work." data-hi="हम उन लोगों के साथ काम करते हैं जो अक्सर स्वास्थ्य सेवाओं से छूट जाते हैं, उनकी अपनी भाषा में और उनके काम के समय के हिसाब से।"></p>
+  <div class="cg" id="cg"></div>
+  <div class="pledge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/></svg><p data-en="Our promise: no names needed to ask a question, no judgement about your life, and nothing shared without your consent." data-hi="हमारा वादा: सवाल पूछने के लिए नाम ज़रूरी नहीं, आपकी ज़िंदगी पर कोई सवाल नहीं, और आपकी अनुमति के बिना कुछ भी साझा नहीं।"></p></div>
+</div></section>
+<section id="camps"><div class="wrap">
+  <div class="kick" data-en="Outreach camps" data-hi="जागरूकता शिविर"></div>
+  <h2 class="sh" data-en="Free health camps near you" data-hi="आपके पास नि:शुल्क स्वास्थ्य शिविर"></h2>
+  <div class="camps" id="camps"></div>
+  <p class="note" style="margin-top:12px" data-en="Sample schedule for this preview." data-hi="यह पूर्वावलोकन का नमूना कार्यक्रम है।"></p>
+</div></section>
+<section class="ask" id="ask"><div class="wrap ag">
+  <div>
+    <div class="kick" data-en="Ask us anything" data-hi="कुछ भी पूछें"></div>
+    <h2 class="sh" data-en="Ask a question, privately" data-hi="गोपनीय रूप से सवाल पूछें"></h2>
+    <p class="sp" data-en="No name needed. A trained counsellor will reply in Hindi, English, Bhojpuri or Urdu." data-hi="नाम बताना ज़रूरी नहीं। प्रशिक्षित परामर्शदाता हिंदी, अंग्रेज़ी, भोजपुरी या उर्दू में जवाब देंगे।"></p>
+    <ul><li data-en="Questions about symptoms, testing or treatment" data-hi="लक्षण, जांच या इलाज से जुड़े सवाल"></li><li data-en="Request free condoms or a test referral" data-hi="मुफ़्त कंडोम या जांच रेफ़रल की मांग"></li><li data-en="Book a counselling call at a time that suits you" data-hi="अपने समय पर परामर्श कॉल बुक करें"></li></ul>
+  </div>
+  <form class="f" id="f" novalidate>
+    <div id="fw">
+      <label for="t" data-en="What is this about?" data-hi="किस बारे में?"></label>
+      <select id="t"></select>
+      <label for="q" data-en="Your question" data-hi="आपका सवाल"></label>
+      <textarea id="q" required></textarea>
+      <label for="lg" data-en="Reply language" data-hi="जवाब की भाषा"></label>
+      <select id="lg"><option>हिंदी</option><option>English</option><option>भोजपुरी</option><option>اردو</option></select>
+      <label for="ct" data-en="How can we reply? (optional)" data-hi="हम जवाब कैसे दें? (वैकल्पिक)"></label>
+      <input id="ct" data-ph-en="WhatsApp number, or leave blank for a reply code" data-ph-hi="WhatsApp नंबर, या खाली छोड़ें (जवाब कोड मिलेगा)">
+      <label class="chk"><input type="checkbox" id="cs" required><span data-en="I understand my question is confidential and may be answered by a trained counsellor." data-hi="मैं समझता/समझती हूं कि मेरा सवाल गोपनीय है और इसका जवाब प्रशिक्षित परामर्शदाता देंगे।"></span></label>
+      <button class="btn" type="submit" data-en="Send privately" data-hi="गोपनीय रूप से भेजें"></button>
+    </div>
+    <div class="ok" id="ok"><h3 data-en="Thank you. Your question is safe with us." data-hi="धन्यवाद। आपका सवाल हमारे पास सुरक्षित है।"></h3><p style="color:var(--mut)"><span data-en="Your reply code:" data-hi="आपका जवाब कोड:"></span> <b id="code" style="font-size:22px;color:var(--madder);letter-spacing:.1em"></b></p><p class="note" data-en="Preview only: in the live site this goes to your counsellor inbox." data-hi="केवल पूर्वावलोकन: असली साइट में यह आपके परामर्शदाता तक पहुंचेगा।"></p></div>
+  </form>
+</div></section>
+<footer><div class="wrap"><span data-en="© 2027 Suraksha Saathi (sample name) · Bhadohi, Uttar Pradesh" data-hi="© 2027 सुरक्षा साथी (नमूना नाम) · भदोही, उत्तर प्रदेश"></span><span data-en="In an emergency call 112 · Helpline 1097" data-hi="आपात स्थिति में 112 पर कॉल करें · हेल्पलाइन 1097"></span></div></footer>
+<script>
+{
+const T=(en,hi)=>({en,hi});
+const P=[T(['Use a condom every time','Correct, consistent condom use is one of the best protections against most STIs and HIV.'],['हर बार कंडोम का इस्तेमाल','सही और लगातार कंडोम का इस्तेमाल ज़्यादातर यौन संक्रमणों और HIV से बचाव का सबसे अच्छा तरीका है।']),
+T(['Get tested regularly','Many STIs have no symptoms. A regular check-up finds them early, when treatment is simple.'],['नियमित जांच कराएं','कई संक्रमणों के कोई लक्षण नहीं होते। नियमित जांच से वे जल्दी पकड़ में आते हैं, जब इलाज आसान होता है।']),
+T(['Ask about PrEP and PEP','Medicines that can prevent HIV before or soon after a possible exposure. PEP must start within 72 hours.'],['PrEP और PEP के बारे में पूछें','ऐसी दवाएं जो संभावित संपर्क से पहले या तुरंत बाद HIV से बचा सकती हैं। PEP 72 घंटे के अंदर शुरू होनी चाहिए।']),
+T(['Get vaccinated','Vaccines protect against hepatitis B and HPV. Ask at your nearest health centre.'],['टीका लगवाएं','हेपेटाइटिस B और HPV से टीके बचाते हैं। अपने नज़दीकी स्वास्थ्य केंद्र पर पूछें।']),
+T(['Talk with your partner','Testing and treating together stops infections passing back and forth.'],['अपने साथी से बात करें','साथ में जांच और इलाज कराने से संक्रमण बार-बार नहीं लौटता।']),
+T(['Finish your treatment','Take every dose, even if you feel better, and avoid sex until the doctor says it is safe.'],['पूरा इलाज लें','ठीक महसूस होने पर भी हर खुराक लें, और डॉक्टर के कहने तक यौन संबंध से बचें।'])];
+const M=[T(['"Only certain kinds of people get STIs."','Anyone who is sexually active can get an STI. Infections do not choose by caste, religion, job or gender.'],['"यौन संक्रमण कुछ ख़ास लोगों को ही होते हैं।"','यौन रूप से सक्रिय कोई भी व्यक्ति संक्रमित हो सकता है। संक्रमण जाति, धर्म, काम या लिंग देखकर नहीं होता।']),
+T(['"If I feel fine, I don\'t have an infection."','Many STIs show no signs for months. Only a test can tell you for sure.'],['"अगर मैं ठीक महसूस करता हूं, तो संक्रमण नहीं है।"','कई संक्रमण महीनों तक कोई लक्षण नहीं दिखाते। पक्का सिर्फ़ जांच से पता चलता है।']),
+T(['"HIV means life is over."','With free daily treatment (ART), people with HIV live long, healthy lives. Undetectable = Untransmittable (U=U).'],['"HIV का मतलब ज़िंदगी ख़त्म।"','मुफ़्त रोज़ाना इलाज (ART) से HIV के साथ लोग लंबी, स्वस्थ ज़िंदगी जीते हैं। अनडिटेक्टेबल = अनट्रांसमिटेबल (U=U)।'])];
+const SV=[['M12 3v18M3 12h18','Free STI check-up & treatment','We help you reach the Suraksha Clinic and go with you if you wish.','मुफ़्त जांच और इलाज','हम आपको सुरक्षा क्लिनिक तक पहुंचने में मदद करते हैं, चाहें तो साथ भी चलते हैं।'],
+['M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z','HIV counselling & testing','Referral to ICTC for free, confidential testing, and support with your result.','HIV परामर्श और जांच','मुफ़्त, गोपनीय जांच के लिए ICTC रेफ़रल, और नतीजे के बाद भी साथ।'],
+['M4 7h16v10H4zM8 7V5h8v2','Free condoms & lubricant','Discreet packs at our drop-in centre and during outreach visits.','मुफ़्त कंडोम और लुब्रिकेंट','हमारे ड्रॉप-इन सेंटर और शिविरों में चुपचाप मिलने वाले पैक।'],
+['M7 8h10M7 12h7M5 4h14a1 1 0 0 1 1 1v11l-4 4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z','Counselling & peer support','Talk one-to-one with a counsellor or a trained peer from your own community.','परामर्श और साथी सहयोग','परामर्शदाता या अपने ही समुदाय के प्रशिक्षित साथी से अकेले में बात करें।']];
+const C=T(['Migrant & loom workers','Truck drivers','Women & young people','Transgender & kinnar community','Men who have sex with men','People who use drugs','Sex workers','Couples & families'],['प्रवासी और करघा कारीगर','ट्रक ड्राइवर','महिलाएं और युवा','ट्रांसजेंडर और किन्नर समुदाय','पुरुषों से संबंध रखने वाले पुरुष','नशा करने वाले लोग','यौनकर्मी','दंपति और परिवार']);
+const CA=[['18','Jan','जन','Carpet weavers\' cluster','कालीन बुनकर क्लस्टर','Evening camp after loom hours · 6–9 pm','करघे के काम के बाद शाम का शिविर · शाम 6–9'],['25','Jan','जन','Highway dhaba stop (NH-19)','हाईवे ढाबा पड़ाव (NH-19)','Truckers\' health check · 8 pm–midnight','ट्रक ड्राइवर स्वास्थ्य जांच · रात 8–12'],['02','Feb','फ़र','Women\'s health day','महिला स्वास्थ्य दिवस','Women counsellors only · 10 am–2 pm','केवल महिला परामर्शदाता · सुबह 10–दोपहर 2']];
+const TOP=T(['Symptoms or worries','Testing or a referral','Free condoms','Book a counselling call','Something else'],['लक्षण या चिंता','जांच या रेफ़रल','मुफ़्त कंडोम','परामर्श कॉल बुक करें','कुछ और']);
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const flipped=new Set();
+let L='en';
+const render=()=>{
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[L]});
+  document.querySelectorAll('[data-ph-en]').forEach(el=>el.placeholder=el.dataset['ph'+(L==='en'?'En':'Hi')]);
+  document.getElementById('pg').innerHTML=P.map((p,i)=>`<div class="pc"><div class="n">0${i+1}</div><h3>${p[L][0]}</h3><p>${p[L][1]}</p></div>`).join('');
+  const my=L==='en'?['Myth','Fact','Tap to see the fact']:['भ्रम','सच','सच देखने के लिए दबाएं'];
+  document.getElementById('mg').innerHTML=M.map((m,i)=>`<button class="flip" aria-pressed="${flipped.has(i)}" data-i="${i}"><div class="fi"><div class="fa"><small>${my[0]}</small><p>${m[L][0]}</p><em>${my[2]} ↻</em></div><div class="fb"><small>${my[1]}</small><p>${m[L][1]}</p></div></div></button>`).join('');
+  const fr=L==='en'?'Free':'मुफ़्त';
+  document.getElementById('sv').innerHTML=SV.map(s=>`<div class="s"><div class="ic">${ic(s[0])}</div><div><h3>${L==='en'?s[1]:s[3]}</h3><p>${L==='en'?s[2]:s[4]}</p><span class="free">${fr}</span></div></div>`).join('');
+  document.getElementById('cg').innerHTML=C[L].map(c=>`<span>${c}</span>`).join('');
+  const rm=L==='en'?'Remind me':'याद दिलाएं';
+  document.getElementById('camps').innerHTML=CA.map(c=>`<div class="camp"><div class="dt"><b>${c[0]}</b><small>${L==='en'?c[1]:c[2]}</small></div><div><h3>${L==='en'?c[3]:c[4]}</h3><p>${L==='en'?c[5]:c[6]}</p></div><a class="btn" href="https://wa.me/?text=${encodeURIComponent((L==='en'?c[3]:c[4])+' - '+c[0]+' '+c[1]+' 2027')}" target="_blank" rel="noopener">${rm}</a></div>`).join('');
+  const t=document.getElementById('t'),v=t.selectedIndex;t.innerHTML=TOP[L].map(o=>`<option>${o}</option>`).join('');if(v>0)t.selectedIndex=v;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  try{localStorage.setItem('ss-lang',L)}catch(e){}
+};
+try{L=localStorage.getItem('ss-lang')||'en'}catch(e){}
+render();
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;render()}});
+document.getElementById('mg').addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;const i=+b.dataset.i;flipped.has(i)?flipped.delete(i):flipped.add(i);b.setAttribute('aria-pressed',flipped.has(i))});
+document.getElementById('exit').addEventListener('click',()=>{location.replace('https://www.google.com')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.shiftKey)document.getElementById('exit').click()});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q'),cs=document.getElementById('cs');if(!q.value.trim()){q.focus();return}if(!cs.checked){cs.focus();return}document.getElementById('code').textContent='SS-'+Math.random().toString(36).slice(2,6).toUpperCase();document.getElementById('fw').style.display='none';document.getElementById('ok').style.display='block'});
+let g='';for(let x=40;x<=360;x+=20){g+=`<path d="M${x} 30l6 6-6 6-6-6z"/><path d="M${x} 438l6 6-6 6-6-6z"/>`}for(let y=60;y<=420;y+=20){g+=`<path d="M40 ${y}l6 6-6 6-6-6z" transform="translate(-6 -6)"/><path d="M366 ${y}l6 6-6 6-6-6z" transform="translate(-6 -6)"/>`}document.getElementById('bd').innerHTML=g;
+}
+</script>
+</body>
+</html>
