@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show my location</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#10233f;--mut:#5d6b80;--bg:#f4f7fb;--brand:#0b6bcb;--ok:#0f9d6b;--warn:#c2410c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{padding:14px 18px;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #e3e8ef}
+header h1{font-size:18px;margin:0;flex:1}
+.lang{display:flex;border:1px solid #d5dce6;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{position:relative;flex:1;min-height:420px}
+#map{position:absolute;inset:0;background:#dfe7f1}
+.panel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:500;width:min(440px,calc(100% - 28px));background:#fff;border-radius:18px;box-shadow:0 12px 40px #10233f33;padding:18px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font:600 17px system-ui,sans-serif;background:var(--brand);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px}
+.btn:disabled{opacity:.7;cursor:wait}
+.btn.sec{background:#eef3f9;color:var(--ink);margin-top:8px;font-size:15px;min-height:44px;padding:10px}
+.btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.msg{margin:12px 0 0;font-size:14.5px;color:var(--mut)}
+.msg b{color:var(--ink)}
+.msg.err{color:var(--warn)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{margin:0}
+.priv{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand),0 0 0 10px #0b6bcb33}
+.spin{width:18px;height:18px;border:3px solid #fff8;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><div class="lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="ms" aria-pressed="false">BM</button></div></header>
+<main>
+  <div id="map" aria-label="Map"></div>
+  <div class="panel">
+    <button class="btn" id="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-t="btn"></span></button>
+    <p class="msg" id="msg" aria-live="polite" data-t="hint"></p>
+    <div class="row" id="acts" hidden><button class="btn sec" id="recenter" data-t="recenter"></button><button class="btn sec" id="copy" data-t="copy"></button></div>
+    <div class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f9d6b" stroke-width="2.2" style="flex:none;margin-top:2px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-t="privacy"></span></div>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const T={en:{title:"Show my location",btn:"Show my location",wait:"Finding you…",hint:"Tap the button. Your browser will ask for permission to use your location.",found:"You are here",acc:"accuracy about",m:"m",recenter:"Re-centre",copy:"Copy coordinates",copied:"Copied",denied:"<b>Location permission was denied.</b> Allow location for this site in your browser settings, then tap the button again.",unavail:"<b>Your location is not available right now.</b> Check that location/GPS is on and try again.",timeout:"<b>It took too long to find you.</b> Move near a window or turn on GPS, then try again.",unsupported:"<b>This browser cannot share location.</b> Try a recent Chrome, Safari or Firefox.",insecure:"<b>Location needs a secure (https) page.</b>",privacy:"Private: your location is shown only on your own screen. It is never sent or saved anywhere."},
+ms:{title:"Tunjuk lokasi saya",btn:"Tunjuk lokasi saya",wait:"Mencari lokasi anda…",hint:"Tekan butang. Pelayar anda akan meminta kebenaran untuk menggunakan lokasi anda.",found:"Anda di sini",acc:"ketepatan kira-kira",m:"m",recenter:"Pusatkan semula",copy:"Salin koordinat",copied:"Disalin",denied:"<b>Kebenaran lokasi ditolak.</b> Benarkan lokasi untuk laman ini dalam tetapan pelayar, kemudian tekan butang semula.",unavail:"<b>Lokasi anda tidak tersedia sekarang.</b> Pastikan lokasi/GPS dihidupkan dan cuba lagi.",timeout:"<b>Terlalu lama untuk mencari lokasi anda.</b> Pergi berhampiran tingkap atau hidupkan GPS, kemudian cuba lagi.",unsupported:"<b>Pelayar ini tidak dapat berkongsi lokasi.</b> Cuba Chrome, Safari atau Firefox terkini.",insecure:"<b>Lokasi memerlukan halaman selamat (https).</b>",privacy:"Peribadi: lokasi anda hanya dipaparkan pada skrin anda sendiri. Ia tidak dihantar atau disimpan di mana-mana."}};
+let L='en',state='hint',pos=null,marker=null,circle=null;
+const $=id=>document.getElementById(id);
+const map=window.L.map('map',{zoomControl:true}).setView([3.139,101.6869],11);
+window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const icon=window.L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+const msg=()=>{const t=T[L];const m=$('msg');m.className='msg'+(['denied','unavail','timeout','unsupported','insecure'].includes(state)?' err':'');
+m.innerHTML=state==='found'?`<b>${t.found}</b> · ${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)} · ${t.acc} ${Math.round(pos.acc)} ${t.m}`:t[state]};
+const render=()=>{document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{if(e.id!=='msg')e.textContent=T[L][e.dataset.t]});msg();if(marker)marker.setPopupContent(T[L].found);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))};
+const busy=b=>{const g=$('go');g.disabled=b;g.querySelector('svg').style.display=b?'none':'';let s=g.querySelector('.spin');if(b&&!s){s=document.createElement('span');s.className='spin';g.prepend(s)}if(!b&&s)s.remove();g.querySelector('span[data-t]').textContent=b?T[L].wait:T[L].btn};
+$('go').addEventListener('click',()=>{
+  if(!('geolocation' in navigator)){state='unsupported';return msg()}
+  if(!window.isSecureContext){state='insecure';return msg()}
+  busy(true);
+  navigator.geolocation.getCurrentPosition(p=>{busy(false);pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};state='found';
+    const ll=[pos.lat,pos.lng];
+    if(!marker){marker=window.L.marker(ll,{icon}).addTo(map).bindPopup(T[L].found);circle=window.L.circle(ll,{radius:pos.acc,color:'#0b6bcb',weight:1,fillOpacity:.12}).addTo(map)}else{marker.setLatLng(ll);circle.setLatLng(ll).setRadius(pos.acc)}
+    map.setView(ll,Math.max(15,Math.min(18,17-Math.round(Math.log2(Math.max(pos.acc,20)/50)))));marker.openPopup();$('acts').hidden=false;msg()},
+  e=>{busy(false);state=e.code===1?'denied':e.code===3?'timeout':'unavail';msg()},
+  {enableHighAccuracy:true,timeout:15000,maximumAge:0})});
+$('recenter').addEventListener('click',()=>{if(pos)map.setView([pos.lat,pos.lng],17)});
+$('copy').addEventListener('click',async()=>{if(!pos)return;const b=$('copy');try{await navigator.clipboard.writeText(pos.lat.toFixed(6)+', '+pos.lng.toFixed(6));b.textContent=T[L].copied}catch(e){b.textContent=pos.lat.toFixed(5)+', '+pos.lng.toFixed(5)}setTimeout(()=>b.textContent=T[L].copy,1800)});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;render()}});
+render();
+}
+</script>
+</body>
+</html>
